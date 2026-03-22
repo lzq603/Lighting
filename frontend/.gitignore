@@ -1,0 +1,204 @@
+# 微信小程序特定文件
+project.private.config.json  # 包含敏感信息的项目配置文件
+*.wxss.map
+*.wxml.map
+*.js.map
+
+# 编译输出目录
+dist/
+miniprogram_npm/
+node_modules/
+
+# 日志文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 运行时数据
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# 依赖目录
+node_modules/
+
+# 可选 npm 缓存目录
+.npm
+
+# 可选 eslint 缓存
+.eslintcache
+
+# 可选 coverage 目录，用于测试覆盖率报告
+coverage/
+
+# 可选 nyc 测试覆盖率
+.nyc_output
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 敏感数据文件
+*.key
+*.pem
+*.crt
+
+# IDE 文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统生成的文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# 微信开发者工具生成的文件
+.wx
+.wxss
+.wxml
+.js
+.json
+
+# 微信小程序云开发文件
+cloudfunctions/
+miniprogram/
+
+# 微信小程序插件
+plugin/
+
+# 微信小程序分包
+subpackages/
+
+# 微信小程序自定义组件
+custom-tab-bar/
+
+# 微信小程序扩展库
+ext.json
+
+# 微信小程序分包相关文件
+preloadRule.json
+asyncSubpackages.json
+prerender.json
+prefetch.json
+prerequest.json
+prefetchSubpackages.json
+
+# 微信小程序配置相关文件
+preloadConfig.json
+asyncConfig.json
+prerenderConfig.json
+prerequestConfig.json
+prefetchConfig.json
+
+# 微信小程序用户数据
+userData/
+
+# 微信小程序缓存
+.cache/
+
+# 微信小程序临时文件
+.temp/
+
+# 微信小程序备份文件
+*.backup
+*.bak
+
+# 微信小程序上传文件
+upload/
+
+# 微信小程序下载文件
+download/
+
+# 微信小程序图片缓存
+imageCache/
+
+# 微信小程序音频缓存
+audioCache/
+
+# 微信小程序视频缓存
+videoCache/
+
+# 微信小程序文档缓存
+documentCache/
+
+# 微信小程序其他缓存
+otherCache/
+
+# 微信小程序日志
+logs/
+
+# 微信小程序错误报告
+errorReports/
+
+# 微信小程序崩溃报告
+crashReports/
+
+# 微信小程序性能报告
+performanceReports/
+
+# 微信小程序使用统计
+usageStatistics/
+
+# 微信小程序分析数据
+analyticsData/
+
+# 微信小程序用户行为数据
+userBehaviorData/
+
+# 微信小程序事件数据
+eventData/
+
+# 微信小程序页面数据
+pageData/
+
+# 微信小程序组件数据
+componentData/
+
+# 微信小程序API数据
+apiData/
+
+# 微信小程序网络数据
+networkData/
+
+# 微信小程序存储数据
+storageData/
+
+# 微信小程序数据库数据
+databaseData/
+
+# 微信小程序文件数据
+fileData/
+
+# 微信小程序图片数据
+imageData/
+
+# 微信小程序音频数据
+audioData/
+
+# 微信小程序视频数据
+videoData/
+
+# 微信小程序文档数据
+documentData/
+
+# 微信小程序其他数据
+otherData/

@@ -1,0 +1,195 @@
+<view class="page">
+  <form catchsubmit="onSubmit">
+    <!-- 必填字段区域 -->
+    <view class="required-section">
+      <!-- 标题 -->
+      <view class="form-item">
+        <view class="label">标题 <text class="required">*</text><text class="limit">(最多20字)</text></view>
+        <input
+          class="input"
+          type="text"
+          placeholder="例如：AI周报生成器"
+          maxlength="20"
+          value="{{form.title}}"
+          bindinput="onInput"
+          data-field="title"
+        />
+        <view class="error" wx:if="{{errors.title}}">{{errors.title}}</view>
+      </view>
+
+      <!-- 一句话简介 -->
+      <view class="form-item">
+        <view class="label">简介 <text class="required">*</text><text class="limit">(最多100字)</text></view>
+        <textarea
+          class="textarea"
+          type="text"
+          placeholder="简洁描述灵感的亮点"
+          maxlength="200"
+          value="{{form.summary}}"
+          bindinput="onInput"
+          data-field="summary"
+        />
+        <view class="error" wx:if="{{errors.summary}}">{{errors.summary}}</view>
+      </view>
+    </view>
+
+    <!-- 展开/折叠按钮 -->
+    <view class="expand-section" bindtap="onToggleExpand">
+      <view class="expand-header">
+        <text class="expand-title">详细填写（选填）</text>
+        <text class="expand-icon">{{expanded ? '▲' : '▼'}}</text>
+      </view>
+      <!-- <text class="expand-hint">点击展开填写更多详细信息</text> -->
+    </view>
+
+    <!-- 详细字段区域（可折叠） -->
+    <view class="optional-section" wx:if="{{expanded}}">
+      <!-- 目标用户与痛点 -->
+      <view class="form-item">
+        <view class="label">目标用户与痛点 <text class="limit">(选填)</text></view>
+        <textarea
+          class="textarea"
+          placeholder="例如：职场白领，周报撰写耗时"
+          maxlength="500"
+          value="{{form.targetUsers}}"
+          bindinput="onInput"
+          data-field="targetUsers"
+        />
+        <view class="error" wx:if="{{errors.targetUsers}}">{{errors.targetUsers}}</view>
+      </view>
+
+      <!-- 核心功能描述 -->
+      <view class="form-item">
+        <view class="label">核心功能描述 <text class="limit">(选填)</text></view>
+        <textarea
+          class="textarea"
+          placeholder="详细描述主要功能"
+          maxlength="800"
+          value="{{form.coreFeatures}}"
+          bindinput="onInput"
+          data-field="coreFeatures"
+        />
+        <view class="error" wx:if="{{errors.coreFeatures}}">{{errors.coreFeatures}}</view>
+      </view>
+
+      <!-- 技术可行性猜想 -->
+      <view class="form-item">
+        <view class="label">技术可行性猜想 <text class="limit">(选填)</text></view>
+        <textarea
+          class="textarea"
+          placeholder="例如：使用GPT API + 向量数据库"
+          maxlength="600"
+          value="{{form.techStack}}"
+          bindinput="onInput"
+          data-field="techStack"
+        />
+        <view class="error" wx:if="{{errors.techStack}}">{{errors.techStack}}</view>
+      </view>
+
+      <!-- 预期价值/商业模式 -->
+      <view class="form-item">
+        <view class="label">预期价值/商业模式 <text class="limit">(选填)</text></view>
+        <textarea
+          class="textarea"
+          placeholder="例如：SaaS订阅"
+          maxlength="400"
+          value="{{form.businessValue}}"
+          bindinput="onInput"
+          data-field="businessValue"
+        />
+        <view class="error" wx:if="{{errors.businessValue}}">{{errors.businessValue}}</view>
+      </view>
+
+      <!-- 参考/竞品 -->
+      <view class="form-item">
+        <view class="label">参考/竞品 <text class="limit">(选填)</text></view>
+        <textarea
+          class="textarea"
+          placeholder="例如：类似Notion AI"
+          maxlength="300"
+          value="{{form.competitors}}"
+          bindinput="onInput"
+          data-field="competitors"
+        />
+        <view class="error" wx:if="{{errors.competitors}}">{{errors.competitors}}</view>
+      </view>
+    </view>
+
+    <!-- 技术领域标签（可自定义输入） -->
+    <view class="form-item">
+      <view class="label">技术领域 <text class="limit">(可自定义，最多5个)</text></view>
+      <view class="tag-input-container">
+        <input
+          class="tag-input"
+          type="text"
+          placeholder="输入技术标签，如：NLP、AIGC、多模态"
+          value="{{techTagInput}}"
+          bindinput="onTechTagInput"
+          bindconfirm="onAddTechTag"
+          maxlength="10"
+        />
+        <button class="tag-add-btn" size="mini" type="primary" bindtap="onAddTechTag">添加</button>
+      </view>
+      <view class="tag-hint">按回车或点击"添加"按钮添加标签</view>
+      
+      <!-- 已添加的标签 -->
+      <view class="tag-list" wx:if="{{form.techTags.length > 0}}">
+        <view wx:for="{{form.techTags}}" wx:key="index" class="tag-item">
+          <text class="tag-text">{{item}}</text>
+          <text class="tag-remove" bindtap="onRemoveTechTag" data-index="{{index}}">×</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 应用场景标签（多选） -->
+    <view class="form-item">
+      <view class="label">应用场景 <text class="limit">(可多选)</text></view>
+      <checkbox-group bindchange="onSceneTagChange">
+        <view class="tag-group">
+          <label wx:for="{{sceneTagOptions}}" wx:key="value" class="tag-item">
+            <checkbox value="{{item.value}}" checked="{{item.checked}}" /> {{item.name}}
+          </label>
+        </view>
+      </checkbox-group>
+    </view>
+
+    <!-- 项目状态 -->
+    <view class="form-item">
+      <view class="label">项目状态</view>
+      <picker range="{{statusOptions}}" bindchange="onStatusChange" value="{{statusOptions.indexOf(form.status)}}">
+        <view class="picker">{{form.status}}</view>
+      </picker>
+    </view>
+
+    <!-- 相似灵感检测按钮 -->
+    <view class="similar-check">
+      <!-- <button class="check-btn" size="mini" type="default" bindtap="onCheckSimilar" loading="{{similarChecking}}">
+        {{similarChecking ? '检测中...' : '检测相似灵感'}}
+      </button> -->
+      <view class="similar-tip" wx:if="{{similarChecking}}">正在检测已有相似创意，请稍候...</view>
+    </view>
+
+    <!-- 相似灵感列表 -->
+    <view class="similar-list" wx:if="{{showSimilar}}">
+      <view class="list-header">
+        <text class="title">可能相似的灵感</text>
+        <text class="close" bindtap="hideSimilar">✕</text>
+      </view>
+      <view wx:for="{{similarList}}" wx:key="id" class="similar-item" bindtap="onSimilarTap" data-id="{{item.id}}">
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-summary">{{item.summary}}</view>
+      </view>
+    </view>
+
+    <!-- AI辅助填写按钮 - DeepSeek AI -->
+    <view class="ai-assist">
+      <button type="primary" plain bindtap="onAIAssist">✨ DeepSeek AI灵感生成</button>
+      <text class="assist-desc">基于标题和简介，智能生成核心功能、技术栈和商业模式</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-area">
+      <button form-type="submit" type="primary" loading="{{submitting}}" disabled="{{submitting}}">提交</button>
+    </view>
+  </form>
+</view>

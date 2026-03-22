@@ -1,0 +1,114 @@
+<view class="page" wx:if="{{!loading && detail}}">
+  <!-- 滚动内容区域 -->
+  <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="content-scroll" bindscrolltolower="onLoadMoreComments">
+    <!-- 头部：标题、发布者、时间 -->
+    <view class="header">
+      <view class="title">{{detail.title}}</view>
+      <view class="author-info">
+        <image class="avatar" src="{{detail.author.avatarUrl}}" mode="aspectFill" bindtap="onUserTap"
+          data-userid="{{detail.author.id}}"></image>
+        <view class="author-detail">
+          <view class="name-time">
+            <text class="nickname" bindtap="onUserTap"
+              data-userid="{{detail.author.id}}">{{detail.author.nickName}}</text>
+            <text class="time">{{detail.dateStr}}</text>
+          </view>
+          <view
+            class="status {{detail.status === '寻找中' ? 'status-searching' : (detail.status === '已组队' ? 'status-teamed' : 'status-done')}}">
+            {{detail.status}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 完整字段卡片 -->
+    <view class="section">
+      <view class="section-item">
+        <view class="label">目标用户及痛点</view>
+        <view class="value">{{detail.background || '暂无'}}</view>
+      </view>
+      <view class="section-item">
+        <view class="label">核心功能</view>
+        <view class="value">{{detail.coreFeatures || '暂无'}}</view>
+      </view>
+      <view class="section-item">
+        <view class="label">技术猜想</view>
+        <view class="value">{{detail.techStack || '暂无'}}</view>
+      </view>
+      <view class="section-item">
+        <view class="label">竞品参考</view>
+        <view class="value">{{detail.competitors || '暂无'}}</view>
+      </view>
+      <view class="section-item">
+        <view class="label">商业模式</view>
+        <view class="value">{{detail.businessValue || '暂无'}}</view>
+      </view>
+      <!-- 底部操作栏（移到内容内部，类似朋友圈样式） -->
+      <view class="action-bar">
+        <view class="action-item" bindtap="onLike">
+          <text class="icon">{{liked ? '❤️' : '🤍'}}</text>
+          <text class="count">{{detail.likes_count || 0}}</text>
+        </view>
+        <view class="action-item" bindtap="onComment">
+          <text class="icon">💬</text>
+          <text class="count">{{detail.comments_count || 0}}</text>
+        </view>
+        <view class="action-item" bindtap="onCollect">
+          <text class="icon">{{collected ? '⭐' : '☆'}}</text>
+          <text class="count">收藏</text>
+        </view>
+        <!-- <view class="action-item" bindtap="onShare">
+          <text class="icon">↗️</text>
+          <text>分享</text>
+        </view> -->
+        <view class="action-item" bindtap="onContact">
+          <text class="icon">✉️</text>
+          <text>联系</text>
+        </view>
+        <view class="action-item" bindtap="onEvaluate">
+          <text class="icon">📊</text>
+          <text>AI评估</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 相似灵感推荐 -->
+    <similar-inspiration list="{{similarList}}" bindclick="onSimilarClick" />
+
+    <!-- 评论区 -->
+    <view class="comment-section">
+      <view class="section-header">
+        <view class="section-title">评论 ({{commentTotal || comments.length}})</view>
+        <view class="comment-sort">
+          <text class="sort-item {{commentSort === 'newest' ? 'active' : ''}}" data-sort="newest" bindtap="onCommentSortChange">最新</text>
+          <text class="sort-item {{commentSort === 'oldest' ? 'active' : ''}}" data-sort="oldest" bindtap="onCommentSortChange">最早</text>
+          <text class="sort-item {{commentSort === 'popular' ? 'active' : ''}}" data-sort="popular" bindtap="onCommentSortChange">热门</text>
+        </view>
+      </view>
+      
+      <block wx:if="{{comments.length > 0}}">
+        <view wx:for="{{comments}}" wx:key="id">
+          <comment-item comment="{{item}}" bindlike="onCommentLike" bindreply="onCommentReply"
+            bindusertap="onUserTap" />
+        </view>
+        
+        <!-- 加载更多 -->
+        <view class="load-more" wx:if="{{commentHasMore}}">
+          <text class="load-more-text" bindtap="onLoadMoreComments">
+            {{commentLoading ? '加载中...' : '点击加载更多'}}
+          </text>
+        </view>
+        <view class="no-more" wx:else>
+          <text>没有更多评论了</text>
+        </view>
+      </block>
+      <view class="no-comment" wx:else>
+        <text>暂无评论，快来抢沙发～</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 加载中状态 -->
+<view class="loading" wx:else>
+  <text>加载中...</text>
+</view>

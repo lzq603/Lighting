@@ -1,0 +1,240 @@
+/* 灵感卡片 - 灵感圈主题 */
+.card {
+  background-color: var(--bg-white);
+  margin: 0 32rpx 24rpx 32rpx;
+  padding: 32rpx;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1rpx solid var(--border-color);
+  border-top: 4rpx solid transparent;
+  border-bottom: 4rpx solid transparent;
+}
+
+.card:not(:last-child) {
+  border-bottom: 1rpx solid rgba(124, 58, 237, 0.1);
+  margin-bottom: 32rpx;
+  padding-bottom: 32rpx;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.card:active {
+  transform: translateY(-4rpx);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 灵感火花装饰 */
+.sparkle-1 {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  width: 12rpx;
+  height: 12rpx;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  animation: sparkle 2s infinite;
+}
+
+.sparkle-2 {
+  position: absolute;
+  bottom: 40rpx;
+  left: 20rpx;
+  width: 8rpx;
+  height: 8rpx;
+  background-color: var(--primary-light);
+  border-radius: 50%;
+  animation: sparkle 2s infinite 0.5s;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  border: 2rpx solid var(--primary-light);
+  box-shadow: 0 2rpx 8rpx rgba(124, 58, 237, 0.2);
+}
+
+.nickname {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.status {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.status-searching {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--accent-color);
+  border: 1rpx solid rgba(245, 158, 11, 0.3);
+}
+
+.status-teamed {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--secondary-color);
+  border: 1rpx solid rgba(16, 185, 129, 0.3);
+}
+
+.status-done {
+  background-color: rgba(124, 58, 237, 0.1);
+  color: var(--primary-color);
+  border: 1rpx solid rgba(124, 58, 237, 0.3);
+}
+
+.card-body {
+  margin-bottom: 28rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: black;
+  margin-bottom: 20rpx;
+  line-height: 1.4;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.summary {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 24rpx;
+  line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.tag:active {
+  transform: scale(0.95);
+}
+
+.tag-tech {
+  background-color: rgba(124, 58, 237, 0.1);
+  color: var(--primary-color);
+  border: 1rpx solid rgba(124, 58, 237, 0.2);
+}
+
+.tag-scene {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--secondary-color);
+  border: 1rpx solid rgba(16, 185, 129, 0.2);
+}
+
+.tag-featured {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--accent-color);
+  border: 1rpx solid rgba(245, 158, 11, 0.2);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 26rpx;
+  color: var(--text-light);
+  border-top: 1rpx solid var(--border-color);
+  padding-top: 24rpx;
+}
+
+.stats {
+  display: flex;
+  gap: 32rpx;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  transition: all 0.2s;
+}
+
+.stat-item:active {
+  transform: scale(0.95);
+}
+
+.stat-icon {
+  font-size: 28rpx;
+}
+
+.stat-likes .stat-icon {
+  color: #ef4444; /* 红色代表喜欢 */
+}
+
+.stat-comments .stat-icon {
+  color: var(--primary-color); /* 紫色代表评论 */
+}
+
+.stat-collects .stat-icon {
+  color: var(--accent-color); /* 橙色代表收藏 */
+}
+
+.stat-count {
+  font-weight: 600;
+}
+
+.date {
+  font-size: 24rpx;
+  color: #666;
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+}
+
+/* 灵感卡片悬停效果 */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-8rpx);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .tag:hover {
+    transform: translateY(-2rpx);
+    box-shadow: var(--shadow-sm);
+  }
+}

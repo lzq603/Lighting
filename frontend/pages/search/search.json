@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "搜索",
+  "usingComponents": {
+    "inspiration-card": "/components/inspiration-card/index"
+  }
+}

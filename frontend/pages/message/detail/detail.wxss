@@ -1,0 +1,239 @@
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 导航栏 */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.navbar-left .icon {
+  margin-right: 8rpx;
+  font-size: 32rpx;
+}
+
+.navbar-right .icon {
+  font-size: 36rpx;
+}
+
+.navbar-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 加载中 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 错误提示 */
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 32rpx;
+  text-align: center;
+}
+
+.error text {
+  font-size: 28rpx;
+  color: #ff4d4f;
+  margin-bottom: 40rpx;
+}
+
+.retry-btn {
+  width: 200rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  background-color: #1890ff;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 36rpx;
+  border: none;
+}
+
+.retry-btn::after {
+  border: none;
+}
+
+/* 消息内容 */
+.message-content {
+  background-color: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 消息标题 */
+.message-header {
+  margin-bottom: 32rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.message-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  line-height: 1.4;
+}
+
+.message-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 发送者信息 */
+.sender-info {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.sender-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.sender-details {
+  flex: 1;
+}
+
+.sender-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.sender-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.sender-info .icon {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 关联灵感 */
+.inspiration-info {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #f0f7ff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  border-left: 4rpx solid #1890ff;
+}
+
+.inspiration-details {
+  flex: 1;
+}
+
+.inspiration-title {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+  line-height: 1.4;
+}
+
+.inspiration-label {
+  font-size: 24rpx;
+  color: #1890ff;
+}
+
+.inspiration-info .icon {
+  font-size: 28rpx;
+  color: #1890ff;
+}
+
+/* 消息正文 */
+.message-body {
+  margin: 32rpx 0;
+  padding: 32rpx 0;
+  border-top: 1rpx solid #eee;
+  border-bottom: 1rpx solid #eee;
+}
+
+.message-text {
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: #333;
+  white-space: pre-wrap;
+}
+
+/* 消息元数据 */
+.message-meta {
+  margin-top: 32rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.meta-label {
+  font-size: 26rpx;
+  color: #666;
+  width: 140rpx;
+}
+
+.meta-value {
+  font-size: 26rpx;
+  color: #333;
+  flex: 1;
+}
+
+.meta-value.read {
+  color: #52c41a;
+}
+
+.meta-value.unread {
+  color: #faad14;
+  font-weight: 500;
+}
+
+/* 点击效果 */
+.sender-info:active,
+.inspiration-info:active {
+  opacity: 0.8;
+  background-color: #f0f0f0;
+}
+
+.navbar-left:active,
+.navbar-right:active {
+  opacity: 0.6;
+}

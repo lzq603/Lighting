@@ -1,0 +1,124 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-left" bindtap="onBack">
+      <text class="icon">←</text>
+      <text class="title">我的收藏</text>
+    </view>
+    <view class="header-right" bindtap="onExplore">
+      <text class="icon">🔍</text>
+      <text>探索</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{list.length === 0 && !loading}}" class="empty-container">
+    <text class="empty-icon">⭐</text>
+    <text class="empty-text">还没有收藏过灵感</text>
+    <view class="empty-btn" bindtap="onExplore">
+      <text>去探索</text>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <scroll-view 
+    wx:else
+    class="list-container"
+    scroll-y
+    enable-back-to-top
+    bindscrolltolower="onReachBottom"
+  >
+    <view class="list">
+      <view 
+        wx:for="{{list}}" 
+        wx:key="id" 
+        class="card"
+        data-id="{{item.id}}"
+        data-index="{{index}}"
+      >
+        <!-- 卡片头部 -->
+        <view class="card-header" bindtap="onCardClick" data-id="{{item.id}}">
+          <view class="card-title">
+            <text class="title-text">{{item.title}}</text>
+            <view class="status-badge status-{{item.status === '已组队' ? 'teamed' : item.status === '已落地' ? 'implemented' : 'seeking'}}">
+              <text>{{item.status}}</text>
+            </view>
+          </view>
+          <text class="card-summary">{{item.summary}}</text>
+        </view>
+
+        <!-- 作者信息 -->
+        <view class="card-author">
+          <image 
+            wx:if="{{item.user.avatar}}" 
+            class="author-avatar" 
+            src="{{item.user.avatar}}" 
+            mode="aspectFill"
+          />
+          <view wx:else class="author-avatar placeholder">
+            <text class="placeholder-text">{{item.user.nickname ? item.user.nickname.charAt(0) : '?'}}</text>
+          </view>
+          <text class="author-name">{{item.user.nickname || '匿名用户'}}</text>
+        </view>
+
+        <!-- 标签 -->
+        <view class="card-tags" wx:if="{{item.tags.length > 0}}">
+          <view wx:for="{{item.tags}}" wx:key="*this" class="tag">
+            <text>{{item}}</text>
+          </view>
+        </view>
+
+        <!-- 统计信息 -->
+        <view class="card-stats">
+          <view class="stat-item">
+            <text class="icon">👍</text>
+            <text>{{item.likes}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="icon">💬</text>
+            <text>{{item.comments}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="icon">⭐</text>
+            <text>{{item.collects}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="date">{{item.dateStr}}</text>
+          </view>
+        </view>
+
+        <!-- 收藏时间 -->
+        <view class="collect-info">
+          <text class="icon">📅</text>
+          <text class="collect-text">收藏于 {{item.collectedDateStr}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="card-actions">
+          <view 
+            class="action-btn uncollect-btn" 
+            bindtap="onUncollect" 
+            data-id="{{item.id}}"
+            data-index="{{index}}"
+          >
+            <text class="icon">⭐</text>
+            <text>取消收藏</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loadingMore}}" class="load-more">
+      <text>加载中...</text>
+    </view>
+    <view wx:if="{{!hasMore && list.length > 0}}" class="no-more">
+      <text>没有更多了</text>
+    </view>
+  </scroll-view>
+</view>

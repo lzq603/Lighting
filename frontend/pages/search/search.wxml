@@ -1,0 +1,81 @@
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="back-icon" bindtap="onBack">←</text>
+      <input
+        class="input"
+        type="text"
+        placeholder="搜索灵感..."
+        value="{{keyword}}"
+        bindinput="onInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+        focus="{{true}}"
+      />
+      <text class="clear-icon" wx:if="{{keyword}}" bindtap="onClearInput">✕</text>
+      <button class="search-btn" size="mini" bindtap="onSearch">搜索</button>
+    </view>
+  </view>
+
+  <!-- 搜索结果区域（当 showResult 为 true 时显示） -->
+  <view class="result-area" wx:if="{{showResult}}">
+    <!-- 加载状态 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>搜索中...</text>
+    </view>
+
+    <!-- 搜索结果列表 -->
+    <view class="result-list" wx:elif="{{searchResult.length > 0}}">
+      <view wx:for="{{searchResult}}" wx:key="id" data-id="{{item.id}}" bindtap="onCardClick">
+        <inspiration-card item="{{item}}" />
+      </view>
+    </view>
+
+    <!-- 无结果 -->
+    <view class="empty" wx:else>
+      <image class="empty-img" src="/images/empty.png" mode="aspectFit"></image>
+      <text>没有找到相关灵感</text>
+    </view>
+  </view>
+
+  <!-- 搜索历史和热门标签（当 showResult 为 false 时显示） -->
+  <view class="suggest-area" wx:else>
+    <!-- 搜索历史 -->
+    <view class="history-section" wx:if="{{historyList.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">搜索历史</text>
+        <text class="clear-history" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="tag-list">
+        <view
+          wx:for="{{historyList}}"
+          wx:key="index"
+          class="tag-item"
+          data-keyword="{{item}}"
+          bindtap="onTagClick"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门标签 -->
+    <view class="hot-section">
+      <view class="section-header">
+        <text class="section-title">热门搜索</text>
+      </view>
+      <view class="tag-list">
+        <view
+          wx:for="{{hotTags}}"
+          wx:key="index"
+          class="tag-item hot"
+          data-keyword="{{item}}"
+          bindtap="onTagClick"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

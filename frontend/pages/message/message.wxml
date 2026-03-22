@@ -1,0 +1,27 @@
+<view class="page">
+  <!-- 全部已读按钮（可选） -->
+  <view class="header-actions" wx:if="{{list.length > 0}}">
+    <view class="mark-read-btn" bindtap="markAllRead">全部已读</view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="list" wx:if="{{list.length > 0}}">
+    <block wx:for="{{list}}" wx:key="id">
+      <message-item item="{{item}}" bindclick="onMessageClick" />
+    </block>
+
+    <!-- 加载更多提示 -->
+    <view class="load-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="load-more" wx:elif="{{!hasMore}}">
+      <text>没有更多消息</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:else>
+    <image class="empty-img" src="/images/empty-message.png" mode="aspectFit"></image>
+    <text>暂无消息</text>
+  </view>
+</view>

@@ -1,0 +1,68 @@
+<!--miniprogram/pages/math/math.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">数学测试</text>
+    <text class="subtitle">共{{questions.length}}道题</text>
+  </view>
+  
+  <view class="stats">
+    <view class="stat-item">
+      <text class="stat-label">已完成</text>
+      <text class="stat-value">{{completedCount}}/{{questions.length}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">正确率</text>
+      <text class="stat-value">{{accuracy}}%</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">用时</text>
+      <text class="stat-value">{{timeSpent}}s</text>
+    </view>
+  </view>
+  
+  <scroll-view class="questions-container" scroll-y>
+    <view class="question-item" wx:for="{{questions}}" wx:key="index">
+      <view class="question-header">
+        <text class="question-number">第{{index + 1}}题</text>
+        <text class="question-status {{myans[index] !== undefined ? 'answered' : 'unanswered'}}">
+          {{myans[index] !== undefined ? '已答' : '未答'}}
+        </text>
+      </view>
+      <view class="question-content">
+        <text class="question-text">{{item}} = </text>
+        <input 
+          class="answer-input" 
+          placeholder="输入答案" 
+          value="{{myans[index]}}" 
+          bindinput="onAnswerInput" 
+          data-index="{{index}}"
+          type="number"
+        />
+      </view>
+      <view class="answer-hint" wx:if="{{showAnswers && myans[index] !== undefined}}">
+        <text class="hint-text">正确答案: {{answers[index]}}</text>
+        <text class="hint-status {{myans[index] == answers[index] ? 'correct' : 'incorrect'}}">
+          {{myans[index] == answers[index] ? '✓ 正确' : '✗ 错误'}}
+        </text>
+      </view>
+    </view>
+  </scroll-view>
+  
+  <view class="controls">
+    <button class="btn submit-btn" bindtap="onSubmit">提交答案</button>
+    <button class="btn check-btn" bindtap="onCheckAnswers" wx:if="{{!showAnswers}}">查看答案</button>
+    <button class="btn restart-btn" bindtap="onRestart" wx:if="{{showAnswers}}">重新开始</button>
+  </view>
+  
+  <view class="result-modal" wx:if="{{showResult}}">
+    <view class="modal-content">
+      <text class="modal-title">测试结果</text>
+      <view class="modal-body">
+        <text class="result-text">你的分数: {{score}}/{{questions.length}}</text>
+        <text class="result-text">正确率: {{accuracy}}%</text>
+        <text class="result-text">用时: {{timeSpent}}秒</text>
+      </view>
+      <button class="btn close-btn" bindtap="onCloseResult">关闭</button>
+    </view>
+  </view>
+</view>

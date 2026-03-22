@@ -1,0 +1,50 @@
+.page {
+  min-height: 100vh;
+  background-color: #f8f8f8;
+}
+
+.header-actions {
+  padding: 20rpx 32rpx;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.mark-read-btn {
+  font-size: 28rpx;
+  color: #1890ff;
+  padding: 8rpx 24rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid #1890ff;
+}
+
+.list {
+  padding-bottom: 20rpx;
+}
+
+.load-more {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+}
+
+.empty-img {
+  width: 300rpx;
+  height: 300rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty text {
+  font-size: 28rpx;
+  color: #999;
+}

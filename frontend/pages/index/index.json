@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "tag-filter": "/components/tag-filter/index",
+    "inspiration-card": "/components/inspiration-card/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f8f8f8",
+  "backgroundTextStyle": "dark"
+}

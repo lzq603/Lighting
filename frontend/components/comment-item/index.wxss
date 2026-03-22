@@ -1,0 +1,111 @@
+.comment-item {
+  padding: 30rpx 32rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.comment-main {
+  display: flex;
+}
+
+.avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.content-wrapper {
+  flex: 1;
+}
+
+.user-info {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 12rpx;
+}
+
+.nickname {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.content {
+  font-size: 28rpx;
+  color: #444;
+  line-height: 1.5;
+  margin-bottom: 16rpx;
+  word-break: break-word;
+}
+
+.actions {
+  display: flex;
+  gap: 40rpx;
+}
+
+.action-item {
+  font-size: 26rpx;
+  color: #666;
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+/* 回复区域 */
+.replies {
+  margin-left: 88rpx; /* 头像宽度 + 间距 */
+  margin-top: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.reply-item {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.reply-item:last-child {
+  margin-bottom: 0;
+}
+
+.reply-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.reply-content {
+  flex: 1;
+}
+
+.reply-user {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 6rpx;
+}
+
+.reply-user .nickname {
+  font-size: 26rpx;
+  margin-right: 16rpx;
+}
+
+.reply-user .time {
+  font-size: 22rpx;
+}
+
+.reply-text {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.4;
+}

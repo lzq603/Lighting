@@ -1,0 +1,35 @@
+<view class="comment-item">
+  <!-- 主评论 -->
+  <view class="comment-main">
+    <image class="avatar" src="{{comment.author.avatarUrl}}" mode="aspectFill" bindtap="onUserTap"></image>
+    <view class="content-wrapper">
+      <view class="user-info">
+        <text class="nickname" bindtap="onUserTap">{{comment.author.nickName}}</text>
+        <text class="time">{{comment.dateStr}}</text>
+      </view>
+      <view class="content" bindlongpress="onLongPress">{{comment.content}}</view>
+      <view class="actions">
+        <view class="action-item" bindtap="onLike">
+          <text>❤️ {{comment.likes}}</text>
+        </view>
+        <view class="action-item" bindtap="onReply">
+          <text>💬 回复</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 回复列表 -->
+  <view class="replies" wx:if="{{showReplies && comment.replies && comment.replies.length > 0}}">
+    <view wx:for="{{comment.replies}}" wx:key="id" class="reply-item">
+      <image class="reply-avatar" src="{{item.author.avatarUrl}}" mode="aspectFill" bindtap="onUserTap" data-userid="{{item.author.id}}"></image>
+      <view class="reply-content">
+        <view class="reply-user">
+          <text class="nickname">{{item.author.nickName}}</text>
+          <text class="time">{{item.dateStr}}</text>
+        </view>
+        <view class="reply-text" bindlongpress="onReplyLongPress" data-content="{{item.content}}">{{item.content}}</view>
+      </view>
+    </view>
+  </view>
+</view>

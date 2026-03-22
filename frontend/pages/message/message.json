@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "message-item": "/components/message-item/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f8f8f8",
+  "backgroundTextStyle": "dark",
+  "navigationBarTitleText": "消息"
+}

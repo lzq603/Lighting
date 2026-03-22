@@ -1,0 +1,24 @@
+<view class="similar-wrapper">
+  <view class="section-title">相似灵感</view>
+  <scroll-view scroll-x class="scroll-list" show-scrollbar="{{false}}" enhanced>
+    <view class="list">
+      <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="item"
+        data-id="{{item.id}}"
+        bindtap="onItemClick"
+      >
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-summary">{{item.summary}}</view>
+        <view class="item-meta">
+          <text>❤️ {{item.likes}}</text>
+          <text>💬 {{item.comments}}</text>
+        </view>
+        <view class="item-tags">
+          <text wx:for="{{item.tags}}" wx:key="index" class="tag">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,15 @@
+<view class="tag-filter">
+  <scroll-view scroll-x class="tab-scroll" show-scrollbar="{{false}}" enhanced>
+    <view class="tab-list">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="id"
+        class="tab-item {{currentTab === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTabClick"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

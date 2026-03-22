@@ -1,0 +1,619 @@
+.page {
+  min-height: 100vh;
+  background-color: #f5f7fb; /* 更柔和的背景色 */
+  /* 极简网格，比之前更淡 */
+  background-image: 
+    linear-gradient(rgba(124, 58, 237, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px; /* 更小的网格，更精致 */
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+/* 所有卡片去除厚重阴影，改用极细边框 + 非常柔和的阴影 */
+.form-item {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(2px); /* 轻微毛玻璃效果，增加现代感 */
+  border-radius: 24rpx; /* 圆角稍微减小，更精致 */
+  padding: 28rpx 32rpx;
+  margin-bottom: 20rpx;
+  border: 1px solid rgba(124, 58, 237, 0.08); /* 极细半透明边框 */
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02); /* 几乎不可见的阴影 */
+  transition: all 0.2s ease;
+}
+
+/* 悬浮或聚焦时增加微光 */
+.form-item:focus-within {
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 8rpx 20rpx rgba(124, 58, 237, 0.06);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* 标签样式 - 更轻盈 */
+.label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #4b5563; /* 更柔和的深灰色 */
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.3rpx;
+}
+
+.required {
+  color: #f43f5e; /* 更柔和的红色 */
+  margin-left: 6rpx;
+  font-size: 26rpx;
+}
+
+.limit {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-weight: normal;
+  margin-left: 12rpx;
+}
+
+/* 输入框 - 极简下划线风格，无边框，只有底部细线 */
+.input,
+.textarea,
+.tag-input,
+.picker {
+  border: none;
+  border-bottom: 2rpx solid rgba(124, 58, 237, 0.15);
+  border-radius: 0; /* 去除圆角，更现代 */
+  padding: 16rpx 0 12rpx 0;
+  font-size: 28rpx;
+  color: #1f2937;
+  background-color: transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  outline: none;
+  font-family: inherit;
+}
+
+.textarea {
+  min-height: 160rpx;
+  resize: none;
+  line-height: 1.5;
+}
+
+.input:focus,
+.textarea:focus,
+.tag-input:focus,
+.picker:focus {
+  border-bottom-color: var(--primary-color);
+  box-shadow: 0 4rpx 8rpx -4rpx rgba(124, 58, 237, 0.2);
+}
+
+/* 多行文本框特殊处理 */
+.textarea {
+  border: 2rpx solid rgba(124, 58, 237, 0.08); /* 轻微边框包围，但保持轻盈 */
+  border-radius: 16rpx;
+  /* padding: 20rpx; */
+  text-indent: 1em;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.textarea:focus {
+  border-color: rgba(124, 58, 237, 0.3);
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* placeholder 颜色更淡 */
+.input::placeholder,
+.textarea::placeholder,
+.tag-input::placeholder {
+  color: #cbd5e1;
+  font-weight: 300;
+}
+
+/* 错误提示 */
+.error {
+  color: #f43f5e;
+  font-size: 22rpx;
+  margin-top: 8rpx;
+  padding-left: 4rpx;
+}
+
+/* 必填区域与可选区域区分，通过微妙的透明度 */
+.required-section .form-item {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.optional-section .form-item {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* 展开/折叠区域 - 现代卡片，带柔和渐变边框 */
+.expand-section {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+}
+
+.expand-section:active {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: scale(0.99);
+}
+
+/* 展开/折叠区域 - 增加识别度 */
+.expand-section {
+  background-color: rgba(255, 255, 255, 0.9); /* 稍微加深背景，但保持半透明 */
+  backdrop-filter: blur(4px);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  border: 1px solid rgba(124, 58, 237, 0.2); /* 加深边框，突出存在感 */
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 顶部渐变装饰条，增加视觉趣味 */
+.expand-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4rpx;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  opacity: 0.6;
+}
+
+.expand-section:active {
+  background-color: rgba(255, 255, 255, 1);
+  transform: scale(0.99);
+}
+
+.expand-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.expand-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-right: 12rpx;
+  /* 从透明渐变文字改为实色文字，确保可读性 */
+  color: #1f2937; /* 深灰色，与背景形成对比 */
+  letter-spacing: 0.5rpx;
+}
+
+/* 如果希望保留渐变感，可以增加一个小点缀 */
+.expand-title::after {
+  content: '✨';
+  font-size: 28rpx;
+  margin-left: 8rpx;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+.expand-icon {
+  font-size: 24rpx;
+  color: var(--primary-color);
+  transition: transform 0.2s;
+  opacity: 0.9; /* 提高不透明度 */
+  font-weight: bold;
+}
+
+/* 可选：添加一个提示副本来强调选填 */
+.expand-hint {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* 标签组 */
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.tag-group .tag-item {
+  display: flex;
+  align-items: center;
+  background-color: rgba(124, 58, 237, 0.04);
+  border-radius: 40rpx;
+  padding: 10rpx 24rpx;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  font-size: 26rpx;
+  color: var(--primary-color);
+  transition: all 0.1s;
+}
+
+.tag-group .tag-item:active {
+  background-color: rgba(124, 58, 237, 0.1);
+  transform: scale(0.97);
+}
+
+.tag-item checkbox {
+  transform: scale(0.75);
+  margin-right: 4rpx;
+}
+
+/* 自定义标签输入 */
+.tag-input-container {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.tag-input {
+  flex: 1;
+  border-bottom: 2rpx solid rgba(124, 58, 237, 0.15);
+  padding: 16rpx 0;
+}
+
+.tag-add-btn {
+  width: 120rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: white;
+  border: none;
+  box-shadow: 0 4rpx 10rpx rgba(124, 58, 237, 0.2);
+  transition: all 0.2s;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+}
+
+.tag-add-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 6rpx rgba(124, 58, 237, 0.3);
+}
+
+.tag-hint {
+  font-size: 22rpx;
+  color: #94a3b8;
+  margin-bottom: 12rpx;
+}
+
+/* 已添加标签列表 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.tag-list .tag-item {
+  background-color: rgba(124, 58, 237, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  border-radius: 40rpx;
+  padding: 8rpx 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.tag-text {
+  font-size: 26rpx;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.tag-remove {
+  font-size: 28rpx;
+  color: #94a3b8;
+  width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  transition: all 0.1s;
+}
+
+.tag-remove:active {
+  background-color: #fee2e2;
+  color: #ef4444;
+  transform: scale(0.9);
+}
+
+/* 选择器（picker）自定义样式 */
+.picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2rpx solid rgba(124, 58, 237, 0.15);
+  padding: 16rpx 0;
+  color: #1f2937;
+}
+
+.picker::after {
+  content: '▼';
+  font-size: 24rpx;
+  color: var(--primary-color);
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.picker:active::after {
+  opacity: 1;
+}
+
+/* 相似灵感检测按钮 */
+.similar-check {
+  margin: 24rpx 0 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.check-btn {
+  background: transparent;
+  border: 1.5px solid var(--primary-color);
+  color: var(--primary-color);
+  border-radius: 48rpx;
+  font-size: 26rpx;
+  padding: 0 32rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  transition: all 0.2s;
+  font-weight: 500;
+  box-shadow: 0 2rpx 6rpx rgba(124, 58, 237, 0.1);
+}
+
+.check-btn:active {
+  background-color: rgba(124, 58, 237, 0.04);
+  transform: scale(0.96);
+}
+
+.similar-tip {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+/* 相似灵感列表 - 毛玻璃卡片 */
+.similar-list {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin: 20rpx 0;
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  box-shadow: 0 12rpx 24rpx -12rpx rgba(0, 0, 0, 0.1);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.list-header .title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.list-header .close {
+  font-size: 32rpx;
+  color: #94a3b8;
+  padding: 10rpx;
+  transition: all 0.1s;
+}
+
+.list-header .close:active {
+  color: var(--primary-color);
+  transform: scale(0.9);
+}
+
+.similar-item {
+  padding: 20rpx 0;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.similar-item:last-child {
+  border-bottom: none;
+}
+
+.similar-item:active {
+  background-color: rgba(124, 58, 237, 0.02);
+  border-radius: 16rpx;
+  padding-left: 12rpx;
+  padding-right: 12rpx;
+}
+
+.item-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 6rpx;
+}
+
+.item-summary {
+  font-size: 24rpx;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* AI辅助按钮 - 现代轻盈 */
+.ai-assist {
+  margin: 36rpx 0 24rpx;
+  text-align: center;
+  position: relative;
+}
+
+.ai-assist::before {
+  content: '✨';
+  position: absolute;
+  top: -20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 44rpx;
+  animation: sparkle 2s infinite;
+  filter: drop-shadow(0 2rpx 6rpx rgba(124, 58, 237, 0.2));
+  opacity: 0.8;
+}
+
+.ai-assist button {
+  width: 380rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #8b5cf6 100%);
+  color: white;
+  border: none;
+  border-radius: 60rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(124, 58, 237, 0.2);
+  transition: all 0.2s;
+  letter-spacing: 1rpx;
+  backdrop-filter: blur(2px);
+}
+
+.ai-assist button:active {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 10rpx rgba(124, 58, 237, 0.3);
+}
+
+.assist-desc {
+  display: block;
+  font-size: 22rpx;
+  color: #64748b;
+  margin-top: 12rpx;
+  line-height: 1.5;
+}
+
+/* 提交区域 - 现代轻盈，去掉厚重的元素 */
+.submit-area {
+  margin-top: 60rpx;
+  margin-bottom: 40rpx;
+  text-align: center;
+  position: relative;
+}
+
+/* 小灯泡装饰，更小巧 */
+.submit-area::before {
+  content: '💡';
+  position: absolute;
+  top: -36rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 44rpx;
+  background: white;
+  border-radius: 50%;
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  border: 2rpx solid rgba(124, 58, 237, 0.2);
+  z-index: 2;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-6rpx); }
+}
+
+.submit-area button {
+  width: 100%;
+  /* 更明亮的渐变：主色提高饱和度，橙色使用更亮的色调 */
+  background: linear-gradient(135deg, #8b5cf6, #f97316);
+  color: white;
+  border: none;
+  border-radius: 60rpx;
+  height: 100rpx; /* 略微增高，增加存在感 */
+  line-height: 100rpx;
+  font-size: 36rpx; /* 字体稍大 */
+  font-weight: 700; /* 更粗 */
+  letter-spacing: 2rpx;
+  box-shadow: 0 12rpx 28rpx -8rpx rgba(139, 92, 246, 0.5); /* 更明显的阴影，突出层次 */
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  /* 增加内发光效果，使按钮更立体 */
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 去除原有的 ::after 径向渐变，改用更高级的流光效果 */
+.submit-area button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s;
+}
+
+/* 悬浮/点击效果 */
+.submit-area button:active {
+  transform: scale(0.96);
+  box-shadow: 0 6rpx 16rpx rgba(139, 92, 246, 0.6);
+}
+
+.submit-area button:active::after {
+  left: 100%; /* 点击时触发流光 */
+}
+
+/* 添加一个微弱的脉冲动画，吸引注意力（可选） */
+.submit-area button {
+  animation: subtle-pulse 2s infinite ease-in-out;
+}
+
+@keyframes subtle-pulse {
+  0% { box-shadow: 0 12rpx 28rpx -8rpx rgba(139, 92, 246, 0.5); }
+  50% { box-shadow: 0 18rpx 36rpx -6rpx rgba(139, 92, 246, 0.7); }
+  100% { box-shadow: 0 12rpx 28rpx -8rpx rgba(139, 92, 246, 0.5); }
+}
+
+/* 如果按钮处于禁用状态，自动降低透明度并禁用点击效果 */
+.submit-area button[disabled] {
+  opacity: 0.5;
+  filter: grayscale(0.6);
+  pointer-events: none;
+  animation: none;
+}
+
+/* 火花动画 */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.2; transform: translateX(-50%) scale(0.8); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.2); }
+}
+
+/* 悬停效果（非触摸设备） */
+@media (hover: hover) {
+  .form-item:hover {
+    border-color: rgba(124, 58, 237, 0.2);
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .ai-assist button:hover {
+    transform: translateY(-2rpx);
+    box-shadow: 0 12rpx 28rpx rgba(124, 58, 237, 0.25);
+  }
+  
+  .submit-area button:hover {
+    transform: translateY(-2rpx);
+    box-shadow: 0 16rpx 32rpx -8rpx rgba(124, 58, 237, 0.4);
+  }
+}

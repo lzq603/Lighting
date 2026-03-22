@@ -1,0 +1,13 @@
+<view class="message-item {{!item.read ? 'unread' : ''}}" bindtap="onTap">
+  <view class="icon-container">
+    <text class="icon">{{item.icon}}</text>
+  </view>
+  <view class="content">
+    <view class="title-row">
+      <text class="title">{{item.title}}</text>
+      <text class="time">{{item.dateStr}}</text>
+    </view>
+    <view class="desc">{{item.content}}</view>
+  </view>
+  <view class="unread-dot" wx:if="{{!item.read}}"></view>
+</view>

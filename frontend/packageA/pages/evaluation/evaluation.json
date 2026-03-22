@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "ec-canvas": "../../libs/ec-canvas/ec-canvas"
+  },
+  "navigationBarTitleText": "AI评估结果",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": false,
+  "backgroundColor": "#667eea",
+  "backgroundTextStyle": "light"
+}

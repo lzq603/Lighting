@@ -1,0 +1,362 @@
+.page {
+  min-height: 100vh;
+  background-color: #f5f7fb;
+  /* 极淡网格，更精致 */
+  background-image: 
+    linear-gradient(rgba(124, 58, 237, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 灵感标题区域 */
+.inspiration-header {
+  position: relative;
+  text-align: center;
+  padding-top: 32rpx;
+}
+
+.inspiration-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.inspiration-subtitle {
+  text-align: center;
+  color: #6b7280;        /* 保持原有颜色，或使用 var(--text-secondary) */
+  font-size: 30rpx;      /* 稍微增大一点，更清晰 */
+  margin: 0 0 32rpx 0;
+  width: 100%;           /* 确保占满整行 */
+  padding: 0 32rpx;      /* 左右留白，避免文字贴边 */
+  box-sizing: border-box;
+}
+
+.sparkles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 0 32rpx 24rpx;
+  background-color: transparent;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 60rpx;
+  padding: 0 32rpx;
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+  transition: all 0.2s;
+}
+
+.search-box:active {
+  border-color: rgba(124, 58, 237, 0.3);
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8rpx 20rpx rgba(124, 58, 237, 0.08);
+}
+
+.search-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+  color: var(--primary-color);
+  opacity: 0.7;
+}
+
+.search-placeholder {
+  font-size: 28rpx;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* 分类标签滚动区 */
+.category-tags {
+  display: flex;
+  padding: 0 32rpx 24rpx;
+  background-color: transparent;
+  border-bottom: none;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  gap: 16rpx;
+}
+
+.category-tags::-webkit-scrollbar {
+  display: none;
+}
+
+.category-tag {
+  padding: 16rpx 32rpx;
+  border-radius: 60rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  color: #4b5563;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  transition: all 0.2s;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+.category-tag.active {
+  background-color: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.3);
+  transform: scale(0.96);
+  color: var(--primary-color);
+}
+
+.category-tag:active {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4rpx 12rpx rgba(124, 58, 237, 0.25);
+}
+
+/* 筛选栏 */
+.filter-bar {
+  position: relative;
+  background-color: transparent;
+  padding: 0 32rpx 20rpx;
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 自定义标签筛选组件（假设tag-filter已有样式，这里无需覆盖） */
+.filter-bar tag-filter {
+  flex: 1;
+}
+
+.sort-wrapper {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  border-radius: 60rpx;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+  transition: all 0.2s;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.sort-wrapper:active {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+.sort-text {
+  font-size: 26rpx;
+  color: #4b5563;
+  margin-right: 8rpx;
+  font-weight: 500;
+}
+
+.sort-icon {
+  font-size: 32rpx;
+  color: var(--primary-color);
+  opacity: 0.7;
+}
+
+/* 灵感卡片容器 */
+.inspiration-card {
+  position: relative;
+  margin: 20rpx 32rpx;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 32rpx;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  box-shadow: 0 8rpx 20rpx -8rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.inspiration-card:active::before,
+.inspiration-card:focus-within::before {
+  opacity: 0.8;
+}
+
+.card-hover {
+  transform: translateY(-4rpx);
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 16rpx 32rpx -12rpx rgba(124, 58, 237, 0.2);
+}
+
+/* 列表区域 */
+.list-container {
+  padding-bottom: 40rpx;
+}
+
+.load-more {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #94a3b8;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.loading-bulb {
+  font-size: 44rpx;
+  animation: blink 1.2s infinite;
+  display: inline-block;
+  opacity: 0.7;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+  text-align: center;
+}
+
+.empty-img {
+  width: 280rpx;
+  height: 280rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.5;
+}
+
+.empty text {
+  font-size: 28rpx;
+  color: #94a3b8;
+  margin-bottom: 12rpx;
+}
+
+.empty .hint {
+  font-size: 24rpx;
+  color: #cbd5e1;
+}
+
+/* 悬浮发布按钮 - 简洁美观版 */
+.publish-btn {
+  position: fixed;
+  right: 32rpx;
+  bottom: 32rpx;
+  width: 128rpx;
+  height: 128rpx;
+  background: linear-gradient(145deg, #8b5cf6, #7c3aed); /* 纯色渐变，不透明 */
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  z-index: 100;
+  box-shadow: 0 8rpx 20rpx rgba(124, 58, 237, 0.4); /* 外部阴影，增加立体感 */
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 灯泡装饰 */
+.publish-btn::before {
+  content: '💡';
+  position: absolute;
+  top: -12rpx;
+  right: -8rpx;
+  font-size: 44rpx;
+  background: #ffffff;
+  border-radius: 50%;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  border: 2rpx solid #7c3aed;
+  color: #7c3aed; /* 灯泡内的文字颜色 */
+  line-height: 1;
+}
+
+/* 加号 */
+.publish-btn .plus {
+  font-size: 52rpx;
+  line-height: 1;
+  margin-bottom: 4rpx;
+  font-weight: 300;
+}
+
+/* 文字 */
+.publish-btn .text {
+  font-size: 24rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  opacity: 0.95;
+}
+
+/* 点击反馈 */
+.publish-btn:active {
+  transform: scale(0.94);
+  box-shadow: 0 4rpx 12rpx rgba(124, 58, 237, 0.5);
+}
+
+/* 可选悬停效果（仅限非触摸设备） */
+@media (hover: hover) {
+  .publish-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12rpx 28rpx rgba(124, 58, 237, 0.5);
+  }
+}
+
+/* 动画定义 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6rpx); }
+}
+
+/* 悬停效果（非触摸设备） */
+@media (hover: hover) {
+  .category-tag:hover {
+    background-color: rgba(124, 58, 237, 0.1);
+    color: var(--primary-color);
+    border-color: rgba(124, 58, 237, 0.3);
+  }
+  
+  .category-tag.active:hover {
+    background: linear-gradient(135deg, #8b5cf6, #f59e0b);
+    box-shadow: 0 8rpx 20rpx rgba(124, 58, 237, 0.3);
+  }
+  
+  .inspiration-card:hover {
+    transform: translateY(-4rpx);
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(124, 58, 237, 0.3);
+    box-shadow: 0 16rpx 32rpx -12rpx rgba(124, 58, 237, 0.2);
+  }
+  
+  .publish-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 16rpx 32rpx rgba(124, 58, 237, 0.35);
+  }
+}

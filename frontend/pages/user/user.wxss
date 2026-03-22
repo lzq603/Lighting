@@ -1,0 +1,334 @@
+.page {
+  min-height: 100vh;
+  background-color: #f5f7fb;
+  /* 极淡网格，与首页一致 */
+  background-image: 
+    linear-gradient(rgba(124, 58, 237, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
+  padding-bottom: 30rpx;
+}
+
+/* 用户卡片 - 毛玻璃效果 */
+.user-card {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 40rpx 32rpx;
+  display: flex;
+  align-items: center;
+  margin: 24rpx 32rpx 20rpx;
+  border-radius: 32rpx;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  box-shadow: 0 8rpx 20rpx -8rpx rgba(0, 0, 0, 0.05);
+}
+
+.avatar-wrapper {
+  position: relative;
+  margin-right: 32rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.verified-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 36rpx;
+  height: 36rpx;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 36rpx;
+  border: 2rpx solid #fff;
+  box-shadow: 0 2rpx 6rpx rgba(124, 58, 237, 0.3);
+}
+
+.user-info {
+  flex: 1;
+}
+
+.nickname {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 12rpx;
+}
+
+.points {
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+/* 统计卡片 */
+.stats-card {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  padding: 30rpx 0;
+  margin: 0 32rpx 24rpx;
+  border-radius: 32rpx;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #94a3b8;
+}
+
+/* 功能列表 */
+.menu-list {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  margin: 0 32rpx 24rpx;
+  border-radius: 32rpx;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+  transition: background-color 0.2s;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  width: 48rpx;
+  text-align: center;
+  color: var(--primary-color);
+  opacity: 0.7;
+}
+
+.menu-name {
+  font-size: 30rpx;
+  color: #1f2937;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #cbd5e1;
+  transition: transform 0.2s;
+}
+
+.menu-item:active .menu-arrow {
+  transform: translateX(4rpx);
+  color: var(--primary-color);
+}
+
+/* 技术档案模块 */
+.tech-section {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 32rpx;
+  margin: 0 32rpx 24rpx;
+  border-radius: 32rpx;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-edit {
+  font-size: 28rpx;
+  color: var(--primary-color);
+  padding: 8rpx 16rpx;
+  border-radius: 40rpx;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: all 0.2s;
+}
+
+.section-edit:active {
+  background-color: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+.tech-row {
+  margin-bottom: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tech-label {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.tech-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1f2937;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.tech-value.link {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-decoration-color: rgba(124, 58, 237, 0.3);
+}
+
+.tech-tags {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tech-tag {
+  background-color: rgba(124, 58, 237, 0.08);
+  color: var(--primary-color);
+  font-size: 24rpx;
+  padding: 8rpx 24rpx;
+  border-radius: 40rpx;
+  border: 1px solid rgba(124, 58, 237, 0.15);
+}
+
+/* 退出登录按钮 */
+.logout-btn {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  margin: 40rpx 32rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  color: #f43f5e;
+  font-size: 32rpx;
+  border-radius: 60rpx;
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+  transition: all 0.2s;
+}
+
+.logout-btn:active {
+  background-color: rgba(244, 63, 94, 0.1);
+  border-color: rgba(244, 63, 94, 0.5);
+  transform: scale(0.98);
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #94a3b8;
+  font-size: 30rpx;
+  gap: 16rpx;
+}
+
+.loading::after {
+  content: '💡';
+  font-size: 40rpx;
+  animation: blink 1.2s infinite;
+  opacity: 0.6;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* 未登录状态 */
+.unlogin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+}
+
+.unlogin-img {
+  width: 280rpx;
+  height: 280rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.6;
+}
+
+.unlogin text {
+  font-size: 28rpx;
+  color: #94a3b8;
+  margin-bottom: 40rpx;
+}
+
+.login-btn {
+  width: 400rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: linear-gradient(135deg, #5b21b6, #7c3aed); /* 使用更深的紫色渐变 */
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 60rpx;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(91, 33, 182, 0.3);
+  transition: all 0.2s;
+}
+
+.login-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 12rpx rgba(91, 33, 182, 0.4);
+  background: linear-gradient(135deg, #4c1d95, #6d28d9); /* 点击时更深的颜色 */
+}
+
+/* 其他装饰元素（可选） */
+/* 如果想在个人中心加小火花，可以添加一个绝对定位的装饰，但为了简洁先不加 */

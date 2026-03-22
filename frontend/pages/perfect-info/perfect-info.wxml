@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="header">
+    <text class="title">完善信息</text>
+    <text class="subtitle">请选择头像和设置昵称</text>
+  </view>
+
+  <view class="avatar-section">
+    <view class="current-avatar">
+      <image class="avatar-img" src="{{selectedAvatar}}" mode="aspectFill"></image>
+      <view class="avatar-actions">
+        <view class="action-btn" bindtap="useWechatAvatar" wx:if="{{wechatAvatar}}">使用微信头像</view>
+        <view class="action-btn" bindtap="onUploadAvatar">上传图片</view>
+      </view>
+    </view>
+
+    <view class="avatar-list-title">选择默认头像</view>
+    <scroll-view scroll-x class="avatar-list" show-scrollbar="{{false}}">
+      <view class="list">
+        <view
+          wx:for="{{avatarOptions}}"
+          wx:key="index"
+          class="avatar-item {{selectedAvatar === item.url ? 'active' : ''}}"
+          data-url="{{item.url}}"
+          bindtap="onSelectAvatar"
+        >
+          <image src="{{item.url}}" mode="aspectFill"></image>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="nickname-section">
+    <text class="label">昵称</text>
+    <input
+      class="input"
+      type="text"
+      placeholder="请输入昵称"
+      value="{{nickName}}"
+      bindinput="onNickNameInput"
+      maxlength="20"
+    />
+  </view>
+
+  <button class="submit-btn" bindtap="onSubmit" disabled="{{uploading}}">完成登录</button>
+</view>

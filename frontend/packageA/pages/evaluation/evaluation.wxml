@@ -1,0 +1,139 @@
+<!-- 评估结果页面 -->
+<view class="evaluation-page">
+  <!-- 导航栏 -->
+  <view class="navbar">
+    <view class="navbar-left" bindtap="onBack">
+      <text class="iconfont icon-back"></text>
+      <text>返回</text>
+    </view>
+    <view class="navbar-title">AI评估结果</view>
+    <view class="navbar-right" bindtap="onShare">
+      <text class="iconfont icon-share"></text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading">
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view wx:else class="content">
+    <!-- 灵感信息 -->
+    <view wx:if="{{inspiration}}" class="inspiration-info">
+      <view class="inspiration-header">
+        <text class="inspiration-title">{{inspiration.title}}</text>
+        <text class="inspiration-author">
+          <text class="iconfont icon-user"></text>
+          {{inspiration.author.nickname}}
+        </text>
+      </view>
+      <view class="inspiration-summary">{{inspiration.summary}}</view>
+    </view>
+
+    <!-- 评估概览 -->
+    <view wx:if="{{evaluation}}" class="evaluation-overview">
+      <view class="overview-card">
+        <view class="overview-header">
+          <text class="overview-title">AI评估概览</text>
+          <text class="overview-date">{{evaluation.created_at_str}}</text>
+        </view>
+        
+        <!-- 平均分 -->
+        <view class="average-score">
+          <view class="score-circle">
+            <text class="score-value">{{evaluation.average_score}}</text>
+            <text class="score-label">综合评分</text>
+          </view>
+          <view class="score-desc">
+            <text class="overall-rating">{{evaluation.overall_rating}}</text>
+            <text class="evaluator">评估者: {{evaluation.evaluator.nickname}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 雷达图 -->
+    <view class="radar-chart-section">
+      <view class="section-header">
+        <text class="section-title">多维评估</text>
+        <text class="section-subtitle">6个维度的详细评分</text>
+      </view>
+      <view class="chart-container">
+        <ec-canvas id="radar-chart" canvas-id="radar-chart" ec="{{ec}}"></ec-canvas>
+      </view>
+      
+      <!-- 维度说明 -->
+      <view class="dimensions-info">
+        <view class="dimensions-grid">
+          <view wx:for="{{dimensions}}" wx:key="key" class="dimension-item">
+            <view class="dimension-score">
+              <text class="score">{{evaluation && evaluation.scores ? (evaluation.scores[item.key] || 0) : 0}}</text>
+              <text class="score-label">分</text>
+            </view>
+            <text class="dimension-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 详细分析 -->
+    <view wx:if="{{evaluation}}" class="detailed-analysis">
+      <!-- 优势分析 -->
+      <view wx:if="{{evaluation.strengths && evaluation.strengths.length > 0}}" class="analysis-section strengths">
+        <view class="section-header">
+          <text class="section-title">
+            <text class="iconfont icon-good"></text>
+            优势分析
+          </text>
+        </view>
+        <view class="analysis-content">
+          <view wx:for="{{evaluation.strengths}}" wx:key="index" class="analysis-item">
+            <text class="item-index">{{index + 1}}.</text>
+            <text class="item-content">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 改进建议 -->
+      <view wx:if="{{evaluation.weaknesses && evaluation.weaknesses.length > 0}}" class="analysis-section weaknesses">
+        <view class="section-header">
+          <text class="section-title">
+            <text class="iconfont icon-improve"></text>
+            改进建议
+          </text>
+        </view>
+        <view class="analysis-content">
+          <view wx:for="{{evaluation.weaknesses}}" wx:key="index" class="analysis-item">
+            <text class="item-index">{{index + 1}}.</text>
+            <text class="item-content">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 发展建议 -->
+      <view wx:if="{{evaluation.suggestions && evaluation.suggestions.length > 0}}" class="analysis-section suggestions">
+        <view class="section-header">
+          <text class="section-title">
+            <text class="iconfont icon-suggestion"></text>
+            发展建议
+          </text>
+        </view>
+        <view class="analysis-content">
+          <view wx:for="{{evaluation.suggestions}}" wx:key="index" class="analysis-item">
+            <text class="item-index">{{index + 1}}.</text>
+            <text class="item-content">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-primary" bindtap="onBack">返回详情</button>
+      <button class="btn-secondary" open-type="share">分享评估</button>
+    </view>
+  </view>
+</view>

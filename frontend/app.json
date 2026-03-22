@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/empty/empty",
+    "pages/splash/splash",
+    "pages/index/index",
+    "pages/math/math",
+    "pages/detail/detail",
+    "pages/publish/publish",
+    "pages/user/user",
+    "pages/message/message",
+    "pages/message/detail/detail",
+    "pages/login/login",
+    "pages/user/publish-list",
+    "pages/user/collect-list",
+    "pages/points-detail/points-detail",
+    "components/comment-item/index",
+    "components/similar-inspiration/index",
+    "components/message-item/index",
+    "pages/perfect-info/perfect-info",
+    "pages/search/search"
+  ],
+  "window": {
+    "navigationBarTitleText": "AI灵感集",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#007AFF",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "灵感",
+        "iconPath": "images/tabbar/inspiration.png",
+        "selectedIconPath": "images/tabbar/inspiration_active.png"
+      },
+      {
+        "pagePath": "pages/message/message",
+        "text": "消息",
+        "iconPath": "images/tabbar/message.png",
+        "selectedIconPath": "images/tabbar/message_active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "images/tabbar/user.png",
+        "selectedIconPath": "images/tabbar/user_active.png"
+      }
+    ]
+  },
+  "subpackages": [
+    {
+      "root": "packageA",
+      "pages": [
+        "pages/evaluation/evaluation"
+      ]
+    }
+  ],
+  "usingComponents": {},
+  "sitemapLocation": "sitemap.json"
+}

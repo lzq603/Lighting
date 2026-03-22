@@ -1,0 +1,54 @@
+<view class="page">
+  <!-- 背景装饰（可选） -->
+  <view class="bg-decoration"></view>
+
+  <view class="content">
+    <!-- Logo 和标题 -->
+    <view class="header">
+      <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+      <text class="app-name">AI灵感圈</text>
+      <text class="slogan">连接创意与技术</text>
+    </view>
+
+    <!-- 登录卡片 -->
+    <view class="login-card">
+      <text class="welcome">欢迎回来</text>
+      <text class="tip">使用微信快速登录，开启灵感之旅</text>
+
+      <!-- 微信登录按钮 -->
+      <button
+        class="login-btn"
+        type="primary"
+        open-type="getUserInfo"
+        bindtap="handleLogin"
+        disabled="{{isLogining}}"
+        loading="{{isLogining}}"
+        hover-class="btn-hover"
+      >
+        <image class="btn-icon" src="/images/icons/wechat.png" mode="aspectFit"></image>
+        <text>微信一键登录</text>
+      </button>
+
+      <!-- 其他登录方式占位（可选） -->
+      <view class="other-login" wx:if="{{false}}">
+        <view class="divider">
+          <text>其他登录方式</text>
+        </view>
+        <view class="other-icons">
+          <view class="icon-item">📞</view>
+          <view class="icon-item">🔑</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 用户协议及隐私政策 -->
+    <view class="footer">
+      <text class="agreement-text">
+        登录即代表您同意
+        <text class="link" bindtap="viewUserAgreement">《用户协议》</text>
+        和
+        <text class="link" bindtap="viewPrivacyPolicy">《隐私政策》</text>
+      </text>
+    </view>
+  </view>
+</view>

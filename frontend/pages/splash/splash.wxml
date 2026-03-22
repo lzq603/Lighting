@@ -1,0 +1,26 @@
+<!-- 启动封面页面 -->
+<view class="splash-container">
+  <!-- 背景图片 -->
+  <image 
+    class="bg-image" 
+    src="{{bgImage}}" 
+    mode="aspectFill"
+    bindtap="onImageTap"
+  ></image>
+  
+  <!-- 跳过按钮 -->
+  <view class="skip-btn" bindtap="onSkip">
+    <text class="skip-text">跳过 {{countdownText}}s</text>
+  </view>
+  
+  <!-- 应用名称和标语 -->
+  <!-- <view class="app-info">
+    <text class="app-name">AI灵感集</text>
+    <text class="app-slogan">连接创意与技术，激发无限可能</text>
+  </view> -->
+  
+  <!-- 加载提示 -->
+  <view class="loading-tip">
+    <text class="tip-text">正在加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,121 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-left" bindtap="onBack">
+      <text class="icon">←</text>
+      <text class="title">我的发布</text>
+    </view>
+    <view class="header-right" bindtap="onPublish">
+      <text class="icon">+</text>
+      <text>发布</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{list.length === 0 && !loading}}" class="empty-container">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">还没有发布过灵感</text>
+    <view class="empty-btn" bindtap="onPublish">
+      <text>去发布</text>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <scroll-view 
+    wx:else
+    class="list-container"
+    scroll-y
+    enable-back-to-top
+    bindscrolltolower="onReachBottom"
+  >
+    <view class="list">
+      <view 
+        wx:for="{{list}}" 
+        wx:key="id" 
+        class="card"
+        data-id="{{item.id}}"
+        data-index="{{index}}"
+      >
+        <!-- 卡片头部 -->
+        <view class="card-header" bindtap="onCardClick" data-id="{{item.id}}">
+          <view class="card-title">
+            <text class="title-text">{{item.title}}</text>
+            <view class="status-badge status-{{item.status === '已组队' ? 'teamed' : item.status === '已落地' ? 'implemented' : 'seeking'}}">
+              <text>{{item.status}}</text>
+            </view>
+          </view>
+          <text class="card-summary">{{item.summary}}</text>
+        </view>
+
+        <!-- 标签 -->
+        <view class="card-tags" wx:if="{{item.tags.length > 0}}">
+          <view wx:for="{{item.tags}}" wx:key="*this" class="tag">
+            <text>{{item}}</text>
+          </view>
+        </view>
+
+        <!-- 统计信息 -->
+        <view class="card-stats">
+          <view class="stat-item">
+            <text class="icon">👍</text>
+            <text>{{item.likes}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="icon">💬</text>
+            <text>{{item.comments}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="icon">⭐</text>
+            <text>{{item.collects}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="date">{{item.dateStr}}</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="card-actions">
+          <view 
+            class="action-btn edit-btn" 
+            bindtap="onEdit" 
+            data-id="{{item.id}}"
+          >
+            <text class="icon">✏️</text>
+            <text>编辑</text>
+          </view>
+          <view 
+            class="action-btn status-btn" 
+            bindtap="onUpdateStatus" 
+            data-id="{{item.id}}"
+            data-index="{{index}}"
+          >
+            <text class="icon">🔄</text>
+            <text>更新状态</text>
+          </view>
+          <view 
+            class="action-btn delete-btn" 
+            bindtap="onDelete" 
+            data-id="{{item.id}}"
+            data-index="{{index}}"
+          >
+            <text class="icon">🗑️</text>
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loadingMore}}" class="load-more">
+      <text>加载中...</text>
+    </view>
+    <view wx:if="{{!hasMore && list.length > 0}}" class="no-more">
+      <text>没有更多了</text>
+    </view>
+  </scroll-view>
+</view>

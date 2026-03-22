@@ -1,0 +1,76 @@
+<view class="page">
+  <!-- 导航栏 -->
+  <view class="navbar">
+    <view class="navbar-left" bindtap="onBack">
+      <text class="icon">←</text>
+      <text>返回</text>
+    </view>
+    <view class="navbar-title">消息详情</view>
+    <view class="navbar-right">
+      <text class="icon" bindtap="onDelete">🗑️</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error" wx:elif="{{error}}">
+    <text>{{error}}</text>
+    <button class="retry-btn" bindtap="onBack">返回</button>
+  </view>
+
+  <!-- 消息内容 -->
+  <view class="message-content" wx:else>
+    <!-- 消息标题 -->
+    <view class="message-header">
+      <text class="message-title">{{message.title}}</text>
+      <text class="message-time">{{message.dateStr}}</text>
+    </view>
+
+    <!-- 发送者信息 -->
+    <view class="sender-info" wx:if="{{message.from_user}}" bindtap="onGoToUser">
+      <image class="sender-avatar" src="{{message.from_user.avatar || '/images/icons/wechat.png'}}" mode="aspectFill"></image>
+      <view class="sender-details">
+        <text class="sender-name">{{message.from_user.nickname || '未知用户'}}</text>
+        <text class="sender-label">发送者</text>
+      </view>
+      <text class="icon">→</text>
+    </view>
+
+    <!-- 关联灵感 -->
+    <view class="inspiration-info" wx:if="{{message.inspiration}}" bindtap="onGoToInspiration">
+      <view class="inspiration-details">
+        <text class="inspiration-title">{{message.inspiration.title || '关联灵感'}}</text>
+        <text class="inspiration-label">关联灵感</text>
+      </view>
+      <text class="icon">→</text>
+    </view>
+
+    <!-- 消息正文 -->
+    <view class="message-body">
+      <text class="message-text">{{message.content}}</text>
+    </view>
+
+    <!-- 消息类型 -->
+    <view class="message-meta">
+      <view class="meta-item">
+        <text class="meta-label">消息类型:</text>
+        <text class="meta-value">
+          <text wx:if="{{message.type === 'contact'}}">联系消息</text>
+          <text wx:elif="{{message.type === 'system'}}">系统消息</text>
+          <text wx:elif="{{message.type === 'comment_reply'}}">评论回复</text>
+          <text wx:else>其他消息</text>
+        </text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">阅读状态:</text>
+        <text class="meta-value {{message.read ? 'read' : 'unread'}}">
+          {{message.read ? '已读' : '未读'}}
+        </text>
+      </view>
+    </view>
+  </view>
+</view>

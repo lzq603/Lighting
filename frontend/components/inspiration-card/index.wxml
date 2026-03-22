@@ -1,0 +1,42 @@
+<view class="card" bindtap="onTapCard">
+  <!-- 灵感火花装饰 -->
+  <view class="sparkle-1"></view>
+  <view class="sparkle-2"></view>
+  
+  <view class="card-header">
+    <view class="user-info">
+      <image class="avatar" src="{{item.user.avatar}}" mode="aspectFill"></image>
+      <text class="nickname">{{item.user.nickname}}</text>
+    </view>
+    <view class="status {{item.status === '寻找中' ? 'status-searching' : (item.status === '已组队' ? 'status-teamed' : 'status-done')}}">{{item.status}}</view>
+  </view>
+  
+  <view class="card-body">
+    <view class="title">{{item.title}}</view>
+    <view class="summary">{{item.summary}}</view>
+    <view class="tags">
+      <view wx:for="{{item.tags}}" wx:key="index" 
+            class="tag {{index % 3 === 0 ? 'tag-tech' : (index % 3 === 1 ? 'tag-scene' : 'tag-featured')}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+  
+  <view class="card-footer">
+    <view class="stats">
+      <view class="stat-item stat-likes">
+        <text class="stat-icon">❤️</text>
+        <text class="stat-count">{{item.likes}}</text>
+      </view>
+      <view class="stat-item stat-comments">
+        <text class="stat-icon">💬</text>
+        <text class="stat-count">{{item.comments}}</text>
+      </view>
+      <view class="stat-item stat-collects" wx:if="{{item.collects}}">
+        <text class="stat-icon">⭐</text>
+        <text class="stat-count">{{item.collects}}</text>
+      </view>
+    </view>
+    <text class="date">{{item.dateStr}}</text>
+  </view>
+</view>

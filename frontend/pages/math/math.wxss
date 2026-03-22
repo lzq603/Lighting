@@ -1,0 +1,236 @@
+/* miniprogram/pages/math/math.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding: 30rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #007AFF;
+}
+
+.questions-container {
+  height: 60vh;
+  margin-bottom: 30rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  padding: 20rpx;
+}
+
+.question-item {
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.question-item:last-child {
+  border-bottom: none;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.question-number {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.question-status {
+  font-size: 24rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.question-status.answered {
+  background-color: #e6f7ff;
+  color: #007AFF;
+}
+
+.question-status.unanswered {
+  background-color: #f5f5f5;
+  color: #999;
+}
+
+.question-content {
+  display: flex;
+  align-items: center;
+}
+
+.question-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.answer-input {
+  flex: 1;
+  font-size: 36rpx;
+  padding: 15rpx 20rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  background-color: #f9f9f9;
+}
+
+.answer-input:focus {
+  border-color: #007AFF;
+  background-color: #fff;
+}
+
+.answer-hint {
+  margin-top: 15rpx;
+  padding: 15rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hint-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.hint-status {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.hint-status.correct {
+  color: #52c41a;
+}
+
+.hint-status.incorrect {
+  color: #f5222d;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+}
+
+.btn {
+  padding: 20rpx 40rpx;
+  font-size: 32rpx;
+  border-radius: 50rpx;
+  border: none;
+  color: white;
+  font-weight: bold;
+}
+
+.submit-btn {
+  background-color: #007AFF;
+}
+
+.check-btn {
+  background-color: #52c41a;
+}
+
+.restart-btn {
+  background-color: #fa8c16;
+}
+
+.close-btn {
+  background-color: #007AFF;
+  margin-top: 30rpx;
+}
+
+.result-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 50rpx;
+  border-radius: 20rpx;
+  width: 80%;
+  max-width: 600rpx;
+  text-align: center;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.2);
+}
+
+.modal-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.modal-body {
+  margin-bottom: 30rpx;
+}
+
+.result-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.result-text:last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "comment-item": "/components/comment-item/index",
+    "similar-inspiration": "/components/similar-inspiration/index"
+  },
+  "navigationBarTitleText": "灵感详情"
+}

@@ -1,0 +1,83 @@
+<view class="page">
+  <!-- 灵感圈特色标题 + 火花 -->
+  <view class="inspiration-header">
+    <view class="inspiration-title">灵感圈</view>
+    <view class="sparkles">
+      <view class="sparkle" style="top: 10rpx; right: 30%; animation-delay: 0s;"></view>
+      <view class="sparkle" style="top: 30rpx; right: 20%; animation-delay: 0.5s;"></view>
+      <view class="sparkle" style="top: 5rpx; right: 10%; animation-delay: 1s;"></view>
+    </view>
+  </view>
+  <view class="inspiration-subtitle">发现创意，连接灵感</view>
+  
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar" bindtap="onSearchTap">
+    <view class="search-box">
+      <text class="search-icon">💡</text>
+      <text class="search-placeholder">搜索灵感、技术、创意...</text>
+    </view>
+  </view>
+
+  <!-- 应用领域筛选 -->
+  <view class="category-tags">
+    <view class="category-tag {{currentCategory === 'all' ? 'active' : ''}}" 
+          data-category="all" bindtap="onCategoryChange">全部</view>
+    <view class="category-tag {{currentCategory === 'education' ? 'active' : ''}}" 
+          data-category="education" bindtap="onCategoryChange">教育</view>
+    <view class="category-tag {{currentCategory === 'medical' ? 'active' : ''}}" 
+          data-category="medical" bindtap="onCategoryChange">医疗</view>
+    <view class="category-tag {{currentCategory === 'finance' ? 'active' : ''}}" 
+          data-category="finance" bindtap="onCategoryChange">金融</view>
+    <view class="category-tag {{currentCategory === 'office' ? 'active' : ''}}" 
+          data-category="office" bindtap="onCategoryChange">办公</view>
+    <view class="category-tag {{currentCategory === 'life' ? 'active' : ''}}" 
+          data-category="life" bindtap="onCategoryChange">生活</view>
+    <view class="category-tag {{currentCategory === 'entertainment' ? 'active' : ''}}" 
+          data-category="entertainment" bindtap="onCategoryChange">娱乐</view>
+    <view class="category-tag {{currentCategory === 'ecommerce' ? 'active' : ''}}" 
+          data-category="ecommerce" bindtap="onCategoryChange">电商</view>
+    <view class="category-tag {{currentCategory === 'social' ? 'active' : ''}}" 
+          data-category="social" bindtap="onCategoryChange">社交</view>
+  </view>
+
+  <!-- 分类标签 + 排序切换 -->
+  <view class="filter-bar">
+    <tag-filter tabs="{{tabs}}" currentTab="{{currentTab}}" bindchange="onTabChange" />
+    <view class="sort-wrapper" bindtap="onSortChange">
+      <text class="sort-text">{{sortText}}</text>
+      <text class="sort-icon">{{sortType === 'latest' ? '✨' : '🔥'}}</text>
+    </view>
+  </view>
+
+  <!-- 灵感列表 -->
+  <view class="list-container" wx:if="{{list.length > 0}}">
+    <block wx:for="{{list}}" wx:key="id">
+      <!-- 这里假设inspiration-card组件已内置hover效果，我们在样式中统一处理卡片样式 -->
+      <view class="inspiration-card" hover-class="card-hover" hover-stay-time="200">
+        <inspiration-card item="{{item}}" bindclick="onCardClick" />
+      </view>
+    </block>
+
+    <!-- 加载更多提示 -->
+    <view class="load-more" wx:if="{{loading}}">
+      <view class="loading-bulb">💡</view>
+      <text>灵感迸发中...</text>
+    </view>
+    <view class="load-more" wx:elif="{{!hasMore}}">
+      <text>✨ 已经到底啦，去发布你的灵感吧！</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:else>
+    <image class="empty-img" src="/images/empty.png" mode="aspectFit"></image>
+    <text>还没有灵感呢</text>
+    <text class="hint">点击下方按钮，发布你的第一个灵感吧！</text>
+  </view>
+
+  <!-- 悬浮发布按钮 - 灵感圈主题 -->
+  <view class="publish-btn" bindtap="onPublishTap">
+    <text class="plus">+</text>
+    <text class="text">灵感</text>
+  </view>
+</view>

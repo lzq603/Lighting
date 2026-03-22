@@ -1,0 +1,262 @@
+/* pages/points-detail/points-detail.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 积分统计卡片 */
+.summary-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  color: white;
+  margin-bottom: 30rpx;
+  box-shadow: 0 10rpx 30rpx rgba(102, 126, 234, 0.2);
+}
+
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.summary-title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.summary-rules {
+  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-label {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.summary-value {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.summary-value.total {
+  font-size: 48rpx;
+  color: #ffd700;
+}
+
+.summary-value.positive {
+  color: #4cd964;
+}
+
+.summary-value.negative {
+  color: #ff3b30;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.summary-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+/* 积分记录部分 */
+.logs-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 5rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 积分记录列表 */
+.logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.log-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background: #f8f9fa;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.log-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.log-type {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.log-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.log-desc {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+.log-points {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.log-points.positive {
+  color: #4cd964;
+}
+
+.log-points.negative {
+  color: #ff3b30;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.empty-img {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 15rpx;
+}
+
+.empty-tip {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* 加载更多 */
+.load-more,
+.no-more {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 下拉刷新指示器 */
+.refresh-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #667eea;
+  color: white;
+  text-align: center;
+  padding: 20rpx;
+  font-size: 26rpx;
+  z-index: 1000;
+}
+
+/* 响应式调整 */
+@media (max-width: 375px) {
+  .summary-card {
+    padding: 30rpx 20rpx;
+  }
+  
+  .summary-value.total {
+    font-size: 40rpx;
+  }
+  
+  .log-icon {
+    width: 70rpx;
+    height: 70rpx;
+    font-size: 32rpx;
+  }
+}
